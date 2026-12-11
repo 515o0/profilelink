@@ -129,7 +129,7 @@ button {
 .header-logo-image {
   display: block;
   width: auto;
-  height: 80px;
+height: clamp(52px, 6vw, 80px);
   max-width: 100%;
   object-fit: contain;
 }
@@ -148,15 +148,15 @@ button {
   align-items: center;
   justify-content: center;
 
-  min-width: 95px;
-  padding: 8px 20px;
+min-width: clamp(60px, 7vw, 95px);
+padding: clamp(6px, 0.75vw, 8px) clamp(10px, 1.5vw, 20px);
 
   background: rgba(255, 255, 255, 0.25);
   border: 1px solid rgba(130, 185, 225, 0.3);
   border-radius: 30px;
 
   color: #6a9fbe;
-  font-size: 16px;
+font-size: clamp(12px, 1.25vw, 16px);
   font-weight: 700;
 
   transition:
@@ -431,18 +431,8 @@ button {
     padding: 0 16px;
   }
 
-.header-logo-image {
-  height: 52px;
-}
-
 .nav {
   gap: 8px;
-}
-
-.nav a {
-  min-width: 0;
-  padding: 6px 12px;
-  font-size: 13px;
 }
 
   .samples {
@@ -1065,3 +1055,401 @@ button:focus-visible,
 .detail-page {
   background: transparent;
 }
+
+
+/* =========================
+   ABOUTページ
+========================= */
+
+.about-main {
+  padding: 66px 24px 100px;
+}
+
+.about-container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+/* ページタイトル */
+.about-heading {
+  text-align: center;
+  margin-bottom: 54px;
+}
+
+.about-heading h1 {
+  color: var(--dark-blue);
+  font-size: clamp(32px, 5vw, 42px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.about-heading p {
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+/* 本文エリア */
+.about-content {
+  padding: 36px clamp(24px, 5vw, 54px) 44px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(131, 197, 239, 0.38);
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(91, 154, 196, 0.07);
+}
+
+/* 見出し */
+.about-content h2 {
+  color: var(--dark-blue);
+  font-size: clamp(19px, 3.2vw, 23px);
+  font-weight: 900;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(131, 197, 239, 0.42);
+  margin-bottom: 24px;
+}
+
+/* 本文 */
+.about-copy {
+  max-width: 680px;
+}
+
+.about-copy p {
+  font-size: 15px;
+  line-height: 2.15;
+  margin-bottom: 20px;
+}
+
+.about-copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+
+  .about-main {
+    padding: 44px 18px 72px;
+  }
+
+  .about-heading {
+    margin-bottom: 32px;
+  }
+
+  .about-content {
+    border-radius: 18px;
+    padding: 26px 22px 30px;
+  }
+
+  .about-copy p {
+    font-size: 14px;
+    line-height: 2;
+  }
+
+}
+
+/* =========================
+   ABOUT - HOW TO USE
+========================= */
+
+.howto-section {
+  margin-top: 36px;
+}
+
+.howto-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.howto-item h3 {
+  color: var(--dark-blue);
+  font-size: 18px;
+  font-weight: 900;
+  margin: 0 0 10px;
+}
+
+.howto-item p {
+  font-size: 15px;
+  line-height: 2;
+  margin: 0;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+  .howto-section {
+    margin-top: 24px;
+  }
+
+  .howto-list {
+    gap: 26px;
+  }
+
+  .howto-item h3 {
+    font-size: 16px;
+  }
+
+  .howto-item p {
+    font-size: 14px;
+  }
+}
+
+/* 楽しみ方：各ステップの間隔 */
+.howto-list {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* 見出しと説明文 */
+.howto-item h3 {
+  margin: 0 0 16px;
+}
+
+.howto-item > p {
+  margin: 0;
+  line-height: 2.1;
+}
+
+/* 説明文と記入ポイントの間 */
+.howto-tips {
+  margin-top: 32px;
+}
+
+/* 記入ポイントと記入例の間 */
+.howto-example {
+  margin-top: 36px;
+}
+
+/* 記入ポイントの箇条書き */
+.howto-tips li {
+  margin-bottom: 12px;
+}
+
+.howto-tips li:last-child {
+  margin-bottom: 0;
+}
+
+/* スマホ表示 */
+@media (max-width: 768px) {
+  .howto-list {
+    gap: 36px;
+  }
+
+  .howto-tips {
+    margin-top: 24px;
+  }
+
+  .howto-example {
+    margin-top: 28px;
+  }
+}
+
+
+/* =========================
+   ABOUT - PRIVACY
+========================= */
+
+.privacy-section {
+  margin-top: 36px;
+}
+
+.privacy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.privacy-item h3 {
+  color: var(--dark-blue);
+  font-size: 18px;
+  font-weight: 900;
+  margin: 0 0 16px;
+}
+
+.privacy-item p {
+  font-size: 15px;
+  line-height: 2;
+  margin: 0 0 16px;
+}
+
+.privacy-item p:last-child {
+  margin-bottom: 0;
+}
+
+/* 連絡先 */
+.privacy-contact {
+  font-weight: 700;
+  padding: 14px 18px;
+  background: rgba(131, 197, 239, 0.13);
+  border-radius: 12px;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+
+  .privacy-section {
+    margin-top: 24px;
+  }
+
+  .privacy-list {
+    gap: 28px;
+  }
+
+  .privacy-item h3 {
+    font-size: 16px;
+  }
+
+  .privacy-item p {
+    font-size: 14px;
+  }
+
+  .privacy-contact {
+    padding: 12px 14px;
+  }
+
+}
+
+/* =========================
+   ABOUT - CREATOR
+========================= */
+
+.creator-section {
+  margin-top: 36px;
+}
+
+.creator-info {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.creator-info p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.creator-label {
+  color: var(--dark-blue);
+  font-weight: 700;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+
+  .creator-section {
+    margin-top: 24px;
+  }
+
+  .creator-info {
+    gap: 14px;
+  }
+
+  .creator-info p {
+    font-size: 14px;
+  }
+
+}
+
+/* =========================
+   ABOUT - 記入のポイント・記入例
+========================= */
+
+.howto-tips {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background: rgba(131, 197, 239, 0.12);
+  border-radius: 16px;
+}
+
+.howto-tips h4,
+.howto-example h4 {
+  color: var(--dark-blue);
+  font-size: 16px;
+  font-weight: 900;
+  margin: 0 0 12px;
+}
+
+.howto-tips ul {
+  margin: 0;
+  padding-left: 1.5em;
+}
+
+.howto-tips li {
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 8px;
+}
+
+.howto-tips li:last-child {
+  margin-bottom: 0;
+}
+
+/* 記入例 */
+.howto-example {
+  margin-top: 28px;
+}
+
+.howto-example-placeholder {
+  min-height: 200px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 2px dashed rgba(131, 197, 239, 0.55);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.howto-example-placeholder p {
+  color: #8394a6;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+
+  .howto-tips {
+    padding: 18px;
+  }
+
+  .howto-tips h4,
+  .howto-example h4 {
+    font-size: 15px;
+  }
+
+  .howto-tips li {
+    font-size: 14px;
+  }
+
+  .howto-example-placeholder {
+    min-height: 160px;
+  }
+
+}
+
+
+/* 2つの丸の位置・大きさだけ調整 */
+
+.header-holes {
+  top: 50%;
+  bottom: auto;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 1100px) {
+  .header-holes {
+    top: 50%;
+    bottom: auto;
+    gap: clamp(10px, 2.5vw, 28px);
+  }
+
+  .header-holes span {
+    width: clamp(8px, 2vw, 22px);
+    height: clamp(8px, 2vw, 22px);
+    border-width: clamp(2px, 0.35vw, 4px);
+  }
+}
+
