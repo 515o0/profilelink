@@ -1400,22 +1400,22 @@ button:focus-visible,
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  width: 100%;
   margin-top: 16px;
-  align-items: start;
 }
 
-/* 通常表示の画像 */
 .howto-example-images a {
   display: block;
   min-width: 0;
+  aspect-ratio: 297 / 210;
+  overflow: hidden;
   cursor: zoom-in;
 }
 
-.howto-example-images img {
+.howto-example-images a img {
   display: block;
   width: 100%;
-  aspect-ratio: 297 / 210;
-  height: auto;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -1427,7 +1427,7 @@ button:focus-visible,
   }
 }
 
-/* クリックした画像を拡大表示 */
+/* 拡大画像は普段は隠す */
 .example-zoom {
   display: none;
   position: fixed;
@@ -1438,6 +1438,7 @@ button:focus-visible,
   box-sizing: border-box;
 }
 
+/* クリックされた画像だけ拡大 */
 .example-zoom:target {
   display: flex;
   align-items: center;
